@@ -13,7 +13,7 @@ const serif = Instrument_Serif({
 });
 
 const title = `${profile.name} | ${profile.title}`;
-const description = "Hiral Waghela’s portfolio, featuring experience in recruitment coordination, HR administration, client relationships, and business operations.";
+const description = "Explore the professional portfolio of Hiral Waghela, an MBA graduate specializing in human resources, recruitment coordination, client relationship management, and corporate operations.";
 
 export const metadata: Metadata = {
   title,
