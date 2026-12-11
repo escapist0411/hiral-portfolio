@@ -15,6 +15,6 @@ npm run typecheck
 npm run build
 ```
 
-The Hero uses the original portrait at `public/images/hiral-portrait.jpg` as its visible layer. The Canvas in `src/components/Portrait.tsx` is inactive and shares the portrait frame, ready for the cinematic intro. Navbar scrolling uses the GSAP ticker with Lenis and respects the reduced motion preference.
+The Hero displays `public/images/hiral-portrait-cutout.png`, made from the original `hiral-portrait.jpg` using Apple Vision person segmentation and edge color decontamination. The intro samples the cutout once, draws the formation in the Hero Canvas, and releases the Canvas buffer after the crossfade. Lenis and the intro use the same GSAP ticker. Reduced motion, direct section links, and Skip Intro show the final portrait immediately.
 
 Content is based on the local `Hiral_Waghela_Resume.docx` and the Phase 1 brief. The HR employer and employment dates are unspecified.

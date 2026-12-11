@@ -1,17 +1,16 @@
 import Image from "next/image";
-import { profile } from "@/data/portfolio";
-import portrait from "../../public/images/hiral-portrait.jpg";
+import portrait from "../../public/images/hiral-portrait-cutout.png";
 
 export default function Portrait() {
   return (
     <div className="portrait-slot" data-portrait-slot>
-      <div className="portrait-frame">
+      <div className="portrait-motion">
         <canvas className="portrait-canvas" width={1} height={1} aria-hidden="true" />
         <Image
           className="portrait-photo"
           src={portrait}
-          alt={`Formal portrait of ${profile.name}`}
-          sizes="(max-width: 620px) 84vw, (max-width: 1024px) 41vw, 500px"
+          alt="Professional portrait of Hiral Waghela"
+          sizes="(max-width: 620px) 90vw, (max-width: 1024px) 43vw, 530px"
           fill
           loading="eager"
           fetchPriority="high"

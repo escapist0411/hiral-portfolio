@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { navigation, profile } from "@/data/portfolio";
-import { gsap, REDUCED_MOTION, ScrollTrigger, setupSmoothScroll } from "@/lib/animations";
+import { gsap, INTRO_COMPLETE, REDUCED_MOTION, ScrollTrigger, setupSmoothScroll } from "@/lib/animations";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
   const toggle = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -22,7 +23,8 @@ export default function Navbar() {
     let smooth: ReturnType<typeof setupSmoothScroll> | undefined;
 
     function syncMotion() {
-      if (preference.matches) {
+      const intro = document.documentElement.dataset.intro;
+      if (preference.matches || intro === "pending" || intro === "running") {
         smooth?.destroy();
         smooth = undefined;
       } else {
@@ -35,6 +37,7 @@ export default function Navbar() {
     }
 
     function trackSection(trigger: ScrollTrigger) {
+      if (progress.current) progress.current.style.transform = `scaleX(${trigger.progress})`;
       const readingLine = (header.current?.offsetHeight ?? 0) + 48;
       const current = trigger.progress >= 0.999 && trigger.end > 1
         ? sections.at(-1)
@@ -51,6 +54,7 @@ export default function Navbar() {
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(history.state, "", link.hash);
       target.querySelector<HTMLElement>("h1, h2")?.focus({ preventScroll: true });
+
       if (smooth) smooth.scrollTo(target);
       else target.scrollIntoView();
     }
@@ -64,11 +68,13 @@ export default function Navbar() {
     });
 
     preference.addEventListener("change", syncMotion);
+    window.addEventListener(INTRO_COMPLETE, syncMotion);
     desktop.addEventListener("change", closeOnDesktop);
     document.addEventListener("click", followAnchor);
 
     return () => {
       preference.removeEventListener("change", syncMotion);
+      window.removeEventListener(INTRO_COMPLETE, syncMotion);
       desktop.removeEventListener("change", closeOnDesktop);
       document.removeEventListener("click", followAnchor);
       tracking.kill();
@@ -106,6 +112,7 @@ export default function Navbar() {
           ))}
         </nav>
       </div>
+      <div className="scroll-progress" ref={progress} aria-hidden="true" />
     </header>
   );
 }

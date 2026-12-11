@@ -15,12 +15,12 @@ export default function Hero() {
         </h1>
         <div className="hero-body">
           <div className="hero-identity">
-            <p className="identity-name technical">{profile.name}</p>
-            <p className="identity-title">
+            <p className="identity-name technical" data-intro-detail>{profile.name}</p>
+            <p className="identity-title" data-intro-detail>
               Human Resources
               <em>&amp; Corporate<br className="hero-title-break" /> Operations</em>
             </p>
-            <a className="button button-outline" href="#experience">View experience</a>
+            <a className="button button-outline" href="#experience" data-intro-detail>View experience</a>
           </div>
           <Portrait />
         </div>
